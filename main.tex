@@ -1,8 +1,7 @@
+% !TeX program = xelatex
 \documentclass[aspectratio=169,11pt]{beamer}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[sfdefault]{sourcesanspro}
+\usepackage[fontset=fandol]{ctex}
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{booktabs}
@@ -32,7 +31,7 @@
 \setbeamertemplate{itemize subitem}{\color{Sky}\raise0.3ex\hbox{\rule{0.45ex}{0.45ex}}}
 
 \setbeamerfont{title}{size=\fontsize{50}{54},series=\bfseries}
-\setbeamerfont{subtitle}{size=\fontsize{23}{28}}
+\setbeamerfont{subtitle}{size=\fontsize{22}{27}}
 \setbeamerfont{frametitle}{size=\fontsize{35}{39},series=\bfseries}
 \setbeamerfont{normal text}{size=\fontsize{16}{20}}
 \setbeamerfont{footline}{size=\fontsize{8}{10}}
@@ -49,26 +48,26 @@
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.82\paperwidth,ht=0.32cm,dp=0.10cm,leftskip=0.72cm]{footline}%
-      \color{Muted}RatePulse \;|\; rates-liquidity-agent @ 6f09802 \;|\; synthetic external baseline
+      \color{Muted}RatePulse \;|\; 利率流动性智能体 @ 6f09802 \;|\; 外网合成基线
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.18\paperwidth,ht=0.32cm,dp=0.10cm,rightskip=0.72cm plus1fil]{footline}%
-      \hfill\color{Mint}\insertframenumber\,/\,10
+      \hfill\color{Mint}\insertframenumber\,/\,\inserttotalframenumber
     \end{beamercolorbox}%
   }%
 }
 
 \newcommand{\kicker}[1]{%
-  {\fontsize{11}{13}\selectfont\color{Mint}\bfseries\MakeUppercase{#1}}%
+  {\fontsize{11}{14}\selectfont\color{Mint}\bfseries #1}%
 }
 
 \newcommand{\smallnote}[1]{%
-  {\fontsize{10}{13}\selectfont\color{Muted}#1}%
+  {\fontsize{9}{12}\selectfont\color{Muted}#1}%
 }
 
 \title{RatePulse}
-\subtitle{Auditable AI for Rates Liquidity, Book Intelligence, and PnL Attribution}
-\author{Yida Ding}
-\date{AI Competition \textbullet\ July 2026}
+\subtitle{面向利率流动性、组合关系与盈亏归因的可信智能助手}
+\author{丁一达}
+\date{人工智能竞赛 \textbullet\ 2026年7月}
 
 \begin{document}
 
@@ -89,74 +88,70 @@
   \end{tikzpicture}
 
   \vspace{0.65cm}
-  \kicker{Rates decision intelligence}
+  \kicker{利率交易决策智能}
   \vspace{0.32cm}
 
   {\usebeamerfont{title}\color{Ink}RatePulse}\par
   \vspace{0.26cm}
   {\usebeamerfont{subtitle}\color{Muted}
-    Auditable AI for Rates Liquidity, Book Intelligence,\par
-    and PnL Attribution}
+    面向利率流动性、组合关系与盈亏归因的\par
+    可信智能助手}
 
   \vfill
-  \begin{minipage}{0.70\textwidth}
-    {\fontsize{17}{21}\selectfont\color{Ink}
-      Deterministic calculations. Bounded AI assistance. Governed research.}
+  \begin{minipage}{0.76\textwidth}
+    {\fontsize{17}{22}\selectfont\color{Ink}
+      确定性计算 · 受控智能辅助 · 可治理研究}
   \end{minipage}
   \vspace{0.45cm}
 
-  {\fontsize{13}{16}\selectfont\color{Muted}Yida Ding \quad AI Competition \quad July 2026}
+  {\fontsize{13}{16}\selectfont\color{Muted}丁一达 \quad 人工智能竞赛 \quad 2026年7月}
 \end{frame}
 
 % 2 --------------------------------------------------------------------------
-\begin{frame}[t]{Rates desks need decisions}
+\begin{frame}[t]{交易台需要可审计决策}
   \vspace{0.02cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.53\textwidth}
-      \kicker{The operating problem}
+      \kicker{核心问题}
       \vspace{0.18cm}
 
-      {\fontsize{22}{25}\selectfont\bfseries\color{Ink}
-        Execution, portfolio risk, and PnL evidence live in different systems.}
+      {\fontsize{21}{27}\selectfont\bfseries\color{Ink}
+        执行、组合风险与盈亏证据\par 分散在不同系统。}
       \vspace{0.18cm}
 
-      {\fontsize{13}{16}\selectfont\color{Muted}
-      A rates desk must act quickly without losing units, timestamps, quote direction,
-      ledger identity, or reviewable evidence.}
+      {\fontsize{13}{18}\selectfont\color{Muted}
+        交易员必须快速行动，同时保留单位、业务时点、报价方向、官方账本身份和可复核证据。}
     \end{column}
 
     \begin{column}{0.42\textwidth}
       \vspace{0.02cm}
-      \begin{tikzpicture}[x=0.92cm,y=0.92cm]
+      \begin{tikzpicture}[x=0.88cm,y=0.92cm]
         \draw[Rule,line width=0.8pt] (0,3.28) -- (5.15,3.28);
         \draw[Rule,line width=0.8pt] (0,2.14) -- (5.15,2.14);
         \draw[Rule,line width=0.8pt] (0,1.00) -- (5.15,1.00);
-        \node[anchor=west,text=Mint,font=\fontsize{11}{13}\selectfont\bfseries] at (0,3.56) {01  FRAGMENTED INPUTS};
-        \node[anchor=west,text=Ink,font=\fontsize{13}{16}\selectfont] at (0,2.97) {RFQs, curves, inventory};
-        \node[anchor=west,text=Amber,font=\fontsize{11}{13}\selectfont\bfseries] at (0,2.42) {02  HIGH-STAKES ACTIONS};
-        \node[anchor=west,text=Ink,font=\fontsize{13}{16}\selectfont] at (0,1.83) {Cross, split, wait, internalize};
-        \node[anchor=west,text=Sky,font=\fontsize{11}{13}\selectfont\bfseries] at (0,1.28) {03  NON-NEGOTIABLE TRUST};
-        \node[anchor=west,text=Ink,font=\fontsize{13}{16}\selectfont] at (0,0.69) {Explainable and auditable};
+        \node[anchor=west,text=Mint,font=\fontsize{11}{14}\selectfont\bfseries] at (0,3.56) {01  输入分散};
+        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,2.97) {询价、曲线、库存、账本};
+        \node[anchor=west,text=Amber,font=\fontsize{11}{14}\selectfont\bfseries] at (0,2.42) {02  动作高风险};
+        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,1.83) {成交、拆分、等待、内部撮合};
+        \node[anchor=west,text=Sky,font=\fontsize{11}{14}\selectfont\bfseries] at (0,1.28) {03  信任不可妥协};
+        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,0.69) {可解释、可勾稽、可审计};
       \end{tikzpicture}
     \end{column}
   \end{columns}
 
   \vspace{0.08cm}
-  \begin{beamercolorbox}[wd=\textwidth,sep=0.10cm,left]{normal text}
-    {\fontsize{12}{15}\selectfont\color{Amber}\bfseries
-      The LLM may explain a decision; it never becomes the calculation engine.}
-  \end{beamercolorbox}
+  {\fontsize{12}{16}\selectfont\color{Amber}\bfseries
+    大模型可以解释决策，但永远不成为计算引擎。}
 \end{frame}
 
 % 3 --------------------------------------------------------------------------
-\begin{frame}[t]{Clear trust boundaries}
+\begin{frame}[t]{三层职责，三道边界}
   \vspace{0.02cm}
-  \kicker{Three responsibilities, three trust boundaries}
+  \kicker{计算、解释与研究相互隔离}
   \vspace{0.20cm}
 
   \centering
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    % Connectors first, so they remain behind the nodes.
+  \begin{tikzpicture}[x=0.95cm,y=1cm]
     \draw[-{Stealth[length=3mm]},line width=1.0pt,draw=Mint]
       (4.15,1.62) -- (5.28,1.62);
     \draw[-{Stealth[length=3mm]},line width=1.0pt,draw=Sky]
@@ -166,43 +161,43 @@
 
     \node[rounded corners=4pt,fill=Panel,draw=Rule,line width=0.8pt,
       minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (2.30,1.62) {
-      {\fontsize{14}{17}\selectfont\bfseries\color{Mint}Deterministic Core}\par
+      {\fontsize{16}{20}\selectfont\bfseries\color{Mint}确定性核心}\par
       \vspace{0.08cm}
-      {\fontsize{11}{14}\selectfont\color{Ink}Features, policy,\par Book network,\par official ledger PnL}
+      {\fontsize{11}{15}\selectfont\color{Ink}特征、状态、策略、\par 组合网络、官方盈亏勾稽}
     };
     \node[rounded corners=4pt,fill=Panel,draw=Rule,line width=0.8pt,
       minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (7.35,1.62) {
-      {\fontsize{15}{18}\selectfont\bfseries\color{Sky}Pulse\par Copilot}\par
+      {\fontsize{16}{20}\selectfont\bfseries\color{Sky}智能助手}\par
       \vspace{0.08cm}
-      {\fontsize{11}{14}\selectfont\color{Ink}Metrics,\par navigation,\par bounded tool calls}
+      {\fontsize{11}{15}\selectfont\color{Ink}理解意图、解释指标、\par 导航界面、调用受控工具}
     };
     \node[rounded corners=4pt,fill=PanelTwo,draw=Rule,line width=0.8pt,
       minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (12.40,1.62) {
-      {\fontsize{15}{18}\selectfont\bfseries\color{Amber}Qlib Sidecar}\par
+      {\fontsize{16}{20}\selectfont\bfseries\color{Amber}Qlib\par 研究侧车}\par
       \vspace{0.08cm}
-      {\fontsize{11}{14}\selectfont\color{Ink}Walk-forward tests\par and portable draft\par artifacts}
+      {\fontsize{11}{15}\selectfont\color{Ink}滚动验证、实验记录、\par 输出草稿研究产物}
     };
   \end{tikzpicture}
 
   \vspace{0.18cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.32\textwidth}
-      {\fontsize{13}{16}\selectfont\bfseries\color{Mint}Production path}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}No Qlib dependency}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}生产路径}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}不依赖 Qlib}
     \end{column}
     \begin{column}{0.32\textwidth}
-      {\fontsize{13}{16}\selectfont\bfseries\color{Sky}AI authority}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}UI state and explanation}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Sky}模型权限}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}仅影响界面状态与解释}
     \end{column}
     \begin{column}{0.32\textwidth}
-      {\fontsize{13}{16}\selectfont\bfseries\color{Amber}Promotion}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}Human decision required}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}产物晋级}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}必须经过人工批准}
     \end{column}
   \end{columns}
 \end{frame}
 
 % 4 --------------------------------------------------------------------------
-\begin{frame}[t]{RFQ signals drive action}
+\begin{frame}[t]{询价信号驱动执行}
   \vspace{-0.04cm}
   \centering
   \includegraphics[height=4.55cm,keepaspectratio]{assets/dashboard-execution.png}
@@ -210,22 +205,22 @@
   \vspace{0.10cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{17}\selectfont\bfseries\color{Mint}Observe}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}Spread, dispersion, firmness, staleness}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}观察}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}价差、离散度、实盘比例、报价时效}
     \end{column}
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{17}\selectfont\bfseries\color{Sky}Assess}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}Cost, capacity, resiliency, toxicity}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Sky}评估}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}成本、容量、韧性、毒性、内部匹配}
     \end{column}
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{17}\selectfont\bfseries\color{Amber}Act}\par
-      {\fontsize{11}{14}\selectfont\color{Muted}Cross, split, wait, warehouse, internalize}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Amber}行动}\par
+      {\fontsize{11}{15}\selectfont\color{Muted}成交、拆分、等待、持有或内部撮合}
     \end{column}
   \end{columns}
 \end{frame}
 
 % 5 --------------------------------------------------------------------------
-\begin{frame}[t]{Networks expose overlap}
+\begin{frame}[t]{组合网络揭示风险重叠}
   \vspace{-0.02cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.64\textwidth}
@@ -233,46 +228,46 @@
     \end{column}
 
     \begin{column}{0.31\textwidth}
-      \kicker{Book intelligence}
+      \kicker{组合关系智能}
       \vspace{0.14cm}
 
-      {\fontsize{15}{18}\selectfont\bfseries\color{Ink}
-        Common risk becomes visible.}
+      {\fontsize{15}{20}\selectfont\bfseries\color{Ink}
+        共同风险在集中度恶化之前被看见。}
       \vspace{0.10cm}
 
       \begin{itemize}\setlength\itemsep{0.08cm}
-        \item {\fontsize{11}{14}\selectfont Correlation and positions expose common risk.}
-        \item {\fontsize{11}{14}\selectfont Lead--lag is signal, not causality; diversity reveals overlap.}
+        \item {\fontsize{11}{15}\selectfont 收益相关与持仓相似度揭示共同暴露。}
+        \item {\fontsize{11}{15}\selectfont 领先滞后只是研究信号，不能推断意图或因果。}
       \end{itemize}
     \end{column}
   \end{columns}
 
   \vspace{0.04cm}
-  {\fontsize{8}{10}\selectfont\color{Muted}
-    Synthetic fixture. Real signals require approved point-in-time data and shuffled-flow controls.}
+  {\fontsize{8}{11}\selectfont\color{Muted}
+    图中为确定性合成样例；真实信号必须使用获批的时点数据和打乱流量对照。}
 \end{frame}
 
 % 6 --------------------------------------------------------------------------
-\begin{frame}[t]{Official PnL is the truth}
+\begin{frame}[t]{官方账本锚定盈亏归因}
   \vspace{-0.02cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.32\textwidth}
-      \kicker{Reconciled attribution}
+      \kicker{可勾稽归因}
       \vspace{0.16cm}
 
-      {\fontsize{15}{18}\selectfont\bfseries\color{Ink}
-        Factor PnL explains. Residual stays visible.}
+      {\fontsize{15}{20}\selectfont\bfseries\color{Ink}
+        因子贡献负责解释，残差必须保持可见。}
       \vspace{0.12cm}
 
       \begin{beamercolorbox}[wd=\textwidth,sep=0.18cm,rounded=true]{normal text}
         \centering
-        {\fontsize{12}{15}\selectfont\color{Mint}
-          $\text{Official PnL}=\sum\text{Factor PnL}+\text{Residual}$}
+        {\fontsize{12}{17}\selectfont\color{Mint}
+          官方盈亏 = $\sum$ 因子贡献 + 残差}
       \end{beamercolorbox}
       \vspace{0.10cm}
 
-      {\fontsize{11}{14}\selectfont\color{Muted}
-        Point-in-time exposures and versioned moves reconcile to the ledger.}
+      {\fontsize{11}{15}\selectfont\color{Muted}
+        时点化风险敞口和版本化因子变化，每日与官方账本勾稽。}
     \end{column}
 
     \begin{column}{0.63\textwidth}
@@ -282,43 +277,101 @@
 \end{frame}
 
 % 7 --------------------------------------------------------------------------
-\begin{frame}[t]{Bounded Copilot}
+\begin{frame}[t]{智能助手受控而非全能}
   \vspace{0.00cm}
+  \kicker{从自然语言到受控界面动作}
+  \vspace{0.20cm}
+
+  \centering
+  \begin{tikzpicture}[x=0.95cm,y=1cm]
+    \draw[-{Stealth[length=2.8mm]},draw=Mint,line width=0.9pt] (3.15,2.25) -- (4.15,2.25);
+    \draw[-{Stealth[length=2.8mm]},draw=Sky,line width=0.9pt] (7.05,2.25) -- (8.05,2.25);
+    \draw[-{Stealth[length=2.8mm]},draw=Amber,line width=0.9pt] (10.95,2.25) -- (11.95,2.25);
+
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (1.85,2.25) {
+      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}用户问题}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}当前页面与参数}
+    };
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (5.75,2.25) {
+      {\fontsize{12}{15}\selectfont\bfseries\color{Sky}意图与\\上下文}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}短记忆与范围约束}
+    };
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (9.65,2.25) {
+      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}白名单工具}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}服务端再次校验}
+    };
+    \node[fill=PanelTwo,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (13.55,2.25) {
+      {\fontsize{13}{17}\selectfont\bfseries\color{Ink}解释与动作}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}导航、参数、刷新分析}
+    };
+  \end{tikzpicture}
+
+  \vspace{0.18cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      \kicker{Allowed}
-      \vspace{0.14cm}
-      \begin{itemize}\setlength\itemsep{0.18cm}
-        \item {\fontsize{13}{16}\selectfont Explain deterministic metrics and quality flags}
-        \item {\fontsize{13}{16}\selectfont Navigate Liquidity, Book, and PnL views}
-        \item {\fontsize{13}{16}\selectfont Set bounded scenario parameters}
-        \item {\fontsize{13}{16}\selectfont Call approved read-only tools}
-      \end{itemize}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}可以做}\par
+      {\fontsize{11}{15}\selectfont\color{Ink}解释指标、导航工作区、设置合法参数、调用只读分析。}
     \end{column}
-
-    \begin{column}{0.04\textwidth}
-      \centering\color{Rule}\rule{0.7pt}{3.85cm}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Coral}绝不做}\par
+      {\fontsize{11}{15}\selectfont\color{Ink}不定价、不算盈亏、不下单、不改账、不执行命令或自由联网。}
     \end{column}
-
-    \begin{column}{0.44\textwidth}
-      \kicker{Denied}
-      \vspace{0.14cm}
-      \begin{itemize}\setlength\itemsep{0.18cm}
-        \item {\fontsize{13}{16}\selectfont No shell, file-write, or free-network tools}
-        \item {\fontsize{13}{16}\selectfont No pricing or PnL calculations}
-        \item {\fontsize{13}{16}\selectfont No orders or risk-limit changes}
-        \item {\fontsize{13}{16}\selectfont No model or artifact approval}
-      \end{itemize}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Amber}故障回退}\par
+      {\fontsize{11}{15}\selectfont\color{Ink}模型不可用时切换本地规则向导；审计只记录脱敏元数据。}
     \end{column}
   \end{columns}
-
-  \vspace{0.12cm}
-  {\fontsize{11}{14}\selectfont\color{Muted}
-    Model unavailable? The interface falls back to a local rule guide. Intranet data never leaves the governed boundary.}
 \end{frame}
 
 % 8 --------------------------------------------------------------------------
-\begin{frame}[t]{Qlib stays outside the Core}
+\begin{frame}[t]{本体层统一业务语义}
+  \vspace{0.00cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.38\textwidth}
+      \kicker{已经落地的轻量本体包}
+      \vspace{0.12cm}
+
+      {\fontsize{25}{29}\selectfont\bfseries\color{Mint}41}\quad
+      {\fontsize{13}{17}\selectfont\color{Muted}张利率对象卡}\par
+      \vspace{0.08cm}
+      {\fontsize{25}{29}\selectfont\bfseries\color{Sky}164}\quad
+      {\fontsize{13}{17}\selectfont\color{Muted}个受控别名}\par
+      \vspace{0.08cm}
+      {\fontsize{25}{29}\selectfont\bfseries\color{Amber}30}\quad
+      {\fontsize{13}{17}\selectfont\color{Muted}个能力问题}\par
+      \vspace{0.12cm}
+
+      {\fontsize{11}{15}\selectfont\color{Ink}
+        覆盖交易标的、曲线、口径、风险指标、数据集、方法、组合与官方盈亏。}
+    \end{column}
+
+    \begin{column}{0.57\textwidth}
+      \kicker{回答前先解决四类歧义}
+      \vspace{0.10cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}同名异义}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}价差的口径}\par
+      \vspace{0.06cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}单位方向}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}基点价值、付收方向与业务时点}\par
+      \vspace{0.06cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}对象关系}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}指标依赖哪些数据、方法与证据}\par
+      \vspace{0.06cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Coral}证据权威}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}官方记录优先，研究草稿不得冒充生产}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.08cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.10cm,rounded=true]{normal text}
+    {\fontsize{11}{15}\selectfont\color{Ink}
+      “当前五年期利率互换流动性如何？”\quad
+      \color{Muted}本体负责识别品种、指标和时点；实时数值仍由确定性工具计算。}
+  \end{beamercolorbox}
+\end{frame}
+
+% 9 --------------------------------------------------------------------------
+\begin{frame}[t]{Qlib只负责研究增强}
   \vspace{-0.02cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.61\textwidth}
@@ -326,41 +379,41 @@
     \end{column}
 
     \begin{column}{0.34\textwidth}
-      {\fontsize{10}{12}\selectfont\bfseries\color{Mint}ISOLATED SIDECAR}
+      {\fontsize{10}{13}\selectfont\bfseries\color{Mint}隔离的研究侧车}
       \vspace{0.08cm}
 
-      {\fontsize{24}{27}\selectfont\bfseries\color{Mint}$\sim$28\%}\par
-      {\fontsize{10}{13}\selectfont\color{Muted}lower RMSE than the rule baseline}
+      {\fontsize{24}{28}\selectfont\bfseries\color{Mint}约28\%}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}相对规则基线降低均方根误差}
       \vspace{0.12cm}
 
-      {\fontsize{12}{15}\selectfont\bfseries\color{Mint}956 rows}\quad
-      {\fontsize{10}{13}\selectfont\color{Muted}point-in-time validated}\par
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}956 行}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}通过时点校验}\par
       \vspace{0.05cm}
-      {\fontsize{12}{15}\selectfont\bfseries\color{Sky}3 folds}\quad
-      {\fontsize{10}{13}\selectfont\color{Muted}walk-forward + purge}\par
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}3 折}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}滚动验证并清除泄漏}\par
       \vspace{0.05cm}
-      {\fontsize{12}{15}\selectfont\bfseries\color{Amber}draft}\quad
-      {\fontsize{10}{13}\selectfont\color{Muted}human promotion gate}\par
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}草稿}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}晋级前必须人工评审}\par
       \vspace{0.10cm}
 
-      {\fontsize{9}{12}\selectfont\color{Ink}
-        Core reads validated JSON/CSV only, never model pickle files.}
+      {\fontsize{9}{13}\selectfont\color{Ink}
+        核心系统只读取通过校验的结构化产物，绝不反序列化研究模型文件。}
     \end{column}
   \end{columns}
 \end{frame}
 
-% 9 --------------------------------------------------------------------------
-\begin{frame}[t]{Evidence, with limits}
+% 10 -------------------------------------------------------------------------
+\begin{frame}[t]{证据充分，边界清晰}
   \vspace{0.02cm}
-  \kicker{Evidence at commit 6f09802}
+  \kicker{提交 6f09802 的验证证据}
   \vspace{0.22cm}
 
   \noindent
-  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{28}\selectfont\bfseries\color{Mint}217}\par{\fontsize{10}{12}\selectfont\color{Muted}Core tests}\end{minipage}\hfill
-  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{28}\selectfont\bfseries\color{Sky}36}\par{\fontsize{10}{12}\selectfont\color{Muted}Research tests}\end{minipage}\hfill
-  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{28}\selectfont\bfseries\color{Amber}10/10}\par{\fontsize{10}{12}\selectfont\color{Muted}Golden Tasks}\end{minipage}\hfill
-  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{28}\selectfont\bfseries\color{Mint}41}\par{\fontsize{10}{12}\selectfont\color{Muted}Object cards}\end{minipage}\hfill
-  \begin{minipage}[t]{0.20\textwidth}{\fontsize{18}{22}\selectfont\bfseries\color{Sky}20/60/120}\par{\fontsize{10}{12}\selectfont\color{Muted}Strict windows}\end{minipage}
+  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Mint}217}\par{\fontsize{10}{14}\selectfont\color{Muted}核心测试}\end{minipage}\hfill
+  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Sky}36}\par{\fontsize{10}{14}\selectfont\color{Muted}研究测试}\end{minipage}\hfill
+  \begin{minipage}[t]{0.17\textwidth}{\fontsize{23}{27}\selectfont\bfseries\color{Amber}10/10}\par{\fontsize{10}{14}\selectfont\color{Muted}标准任务}\end{minipage}\hfill
+  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Mint}41}\par{\fontsize{10}{14}\selectfont\color{Muted}对象卡}\end{minipage}\hfill
+  \begin{minipage}[t]{0.20\textwidth}{\fontsize{16}{21}\selectfont\bfseries\color{Sky}20/60/120}\par{\fontsize{10}{14}\selectfont\color{Muted}严格窗口}\end{minipage}
 
   \vspace{0.28cm}
   \color{Rule}\rule{\textwidth}{0.7pt}
@@ -368,34 +421,31 @@
 
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      {\fontsize{16}{19}\selectfont\bfseries\color{Mint}Proven externally}\par
+      {\fontsize{16}{21}\selectfont\bfseries\color{Mint}外网已经证明}\par
       \vspace{0.12cm}
-      {\fontsize{12}{15}\selectfont\color{Ink}
-        Deterministic fixtures, quality gates, ontology checks, offline dashboard,
-        and portable research artifacts.}
+      {\fontsize{12}{17}\selectfont\color{Ink}
+        确定性样例、质量门禁、本体校验、离线工作台和可移植研究产物。}
     \end{column}
     \begin{column}{0.48\textwidth}
-      {\fontsize{16}{19}\selectfont\bfseries\color{Amber}Still unproven}\par
+      {\fontsize{16}{21}\selectfont\bfseries\color{Amber}仍然尚未证明}\par
       \vspace{0.12cm}
-      {\fontsize{12}{15}\selectfont\color{Ink}
-        Real intranet data, enterprise security, model approval, Shadow evidence,
-        and production authorization.}
+      {\fontsize{12}{17}\selectfont\color{Ink}
+        真实内网数据、企业安全、模型批准、影子运行证据和生产授权。}
     \end{column}
   \end{columns}
 
   \vspace{0.18cm}
-  {\fontsize{10}{12}\selectfont\color{Muted}
-    Synthetic success proves the engineering path, not production performance.}
+  {\fontsize{10}{14}\selectfont\color{Muted}
+    合成数据证明工程路径成立，不代表真实生产表现。}
 \end{frame}
 
-% 10 -------------------------------------------------------------------------
-\begin{frame}[t]{Next: intranet shadow}
+% 11 -------------------------------------------------------------------------
+\begin{frame}[t]{下一步：内网影子验证}
   \vspace{0.00cm}
-  \kicker{Incremental path to real-world evidence}
+  \kicker{以增量方式积累真实证据}
   \vspace{0.20cm}
 
   \begin{tikzpicture}[x=1cm,y=1cm]
-    % Timeline and connectors first.
     \draw[Rule,line width=2.0pt] (1.30,1.95) -- (13.60,1.95);
     \draw[-{Stealth[length=3mm]},Mint,line width=1.2pt] (3.05,1.95) -- (4.55,1.95);
     \draw[-{Stealth[length=3mm]},Mint,line width=1.2pt] (6.05,1.95) -- (7.55,1.95);
@@ -403,24 +453,23 @@
 
     \foreach \x in {1.30,4.55,7.55,10.55,13.60} {\fill[Night] (\x,1.95) circle (0.12); \draw[Mint,line width=1.1pt] (\x,1.95) circle (0.12);}
 
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (0.90,1.68) {\fontsize{12}{15}\selectfont\bfseries Transfer +\\data\\decisions\par\smallnote{I0--I2}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (4.15,1.68) {\fontsize{12}{15}\selectfont\bfseries Rates +\\Book/PnL\\validation\par\smallnote{I3A / I3B}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (7.15,1.68) {\fontsize{12}{15}\selectfont\bfseries Platform\\security\\gates\par\smallnote{I4}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (10.15,1.68) {\fontsize{12}{15}\selectfont\bfseries Approved\\candidate\par\smallnote{I5}};
-    \node[anchor=north east,text width=1.45cm,text=Mint,align=right] at (14.05,1.68) {\fontsize{11}{14}\selectfont\bfseries 4--8 week Shadow\par\smallnote{I6}};
+    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (0.90,1.68) {\fontsize{12}{16}\selectfont\bfseries 交接与\\数据决策\par\smallnote{阶段0--2}};
+    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (4.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 利率与组合\\盈亏验证\par\smallnote{阶段3}};
+    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (7.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 平台安全\\门禁\par\smallnote{阶段4}};
+    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (10.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 候选方案\\批准\par\smallnote{阶段5}};
+    \node[anchor=north east,text width=1.55cm,text=Mint,align=right] at (14.05,1.68) {\fontsize{11}{15}\selectfont\bfseries 4--8周\\影子运行\par\smallnote{\mbox{阶段六}}};
   \end{tikzpicture}
 
   \vspace{0.26cm}
   \begin{beamercolorbox}[wd=\textwidth,sep=0.24cm,rounded=true]{normal text}
     \centering
-    {\fontsize{20}{24}\selectfont\bfseries\color{Ink}
-      RatePulse makes AI useful where trust is non-negotiable.}
+    {\fontsize{20}{26}\selectfont\bfseries\color{Ink}
+      让智能辅助进入高信任场景，同时保持计算与审批可控。}
     \vspace{0.08cm}
 
-    {\fontsize{12}{15}\selectfont\color{Muted}
-      Deterministic decisions \textbullet\ bounded assistance \textbullet\ governed research \textbullet\ explicit evidence}
+    {\fontsize{12}{16}\selectfont\color{Muted}
+      确定性决策 \textbullet\ 受控辅助 \textbullet\ 治理研究 \textbullet\ 显式证据}
   \end{beamercolorbox}
-
 \end{frame}
 
 \end{document}
