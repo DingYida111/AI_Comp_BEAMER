@@ -48,10 +48,10 @@
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.82\paperwidth,ht=0.32cm,dp=0.10cm,leftskip=0.72cm]{footline}%
-      \color{Muted}RatePulse \;|\; 利率流动性智能体 @ 6f09802 \;|\; 外网合成基线
+      \color{Muted}RatePulse \;|\; 公开展示版 \;|\; 内网阶段完成，敏感数据不出域
     \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.18\paperwidth,ht=0.32cm,dp=0.10cm,rightskip=0.72cm plus1fil]{footline}%
-      \hfill\color{Mint}\insertframenumber\,/\,\inserttotalframenumber
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=0.32cm,dp=0.10cm,center]{footline}%
+      \color{Mint}\insertframenumber\,/\,\inserttotalframenumber
     \end{beamercolorbox}%
   }%
 }
@@ -102,7 +102,17 @@
     {\fontsize{17}{22}\selectfont\color{Ink}
       确定性计算 · 受控智能辅助 · 可治理研究}
   \end{minipage}
-  \vspace{0.45cm}
+  \vspace{0.30cm}
+
+  \begin{tikzpicture}
+    \node[rounded corners=3pt,fill=Mint,text=Night,
+      inner xsep=0.22cm,inner ysep=0.10cm,
+      font=\fontsize{10}{13}\selectfont\bfseries] (done) {内网阶段已完成};
+    \node[right=0.16cm of done,rounded corners=3pt,fill=PanelTwo,draw=Rule,text=Ink,
+      inner xsep=0.22cm,inner ysep=0.10cm,
+      font=\fontsize{10}{13}\selectfont] {公开展示版 · 敏感数据不出域};
+  \end{tikzpicture}
+  \vspace{0.28cm}
 
   {\fontsize{13}{16}\selectfont\color{Muted}丁一达 \quad 人工智能竞赛 \quad 2026年7月}
 \end{frame}
@@ -403,9 +413,9 @@
 \end{frame}
 
 % 10 -------------------------------------------------------------------------
-\begin{frame}[t]{证据充分，边界清晰}
+\begin{frame}[t]{公开复现与内网验收分层}
   \vspace{0.02cm}
-  \kicker{提交 6f09802 的验证证据}
+  \kicker{公开仓库提交 6f09802 的固定工程证据}
   \vspace{0.22cm}
 
   \noindent
@@ -421,54 +431,123 @@
 
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
-      {\fontsize{16}{21}\selectfont\bfseries\color{Mint}外网已经证明}\par
+      {\fontsize{16}{21}\selectfont\bfseries\color{Mint}公开可复现}\par
       \vspace{0.12cm}
       {\fontsize{12}{17}\selectfont\color{Ink}
-        确定性样例、质量门禁、本体校验、离线工作台和可移植研究产物。}
+        确定性样例、测试门禁、本体校验、离线工作台与可移植研究产物。}
     \end{column}
     \begin{column}{0.48\textwidth}
-      {\fontsize{16}{21}\selectfont\bfseries\color{Amber}仍然尚未证明}\par
+      {\fontsize{16}{21}\selectfont\bfseries\color{Amber}不进入公开仓库}\par
       \vspace{0.12cm}
       {\fontsize{12}{17}\selectfont\color{Ink}
-        真实内网数据、企业安全、模型批准、影子运行证据和生产授权。}
+        原始记录、真实业务数值、Book / dealer 标识、内网路径与任何凭据。}
     \end{column}
   \end{columns}
 
   \vspace{0.18cm}
   {\fontsize{10}{14}\selectfont\color{Muted}
-    合成数据证明工程路径成立，不代表真实生产表现。}
+    公开证据证明工程路径可复现；内网证据证明业务闭环成立。两者通过同一数据契约和质量门连接。}
 \end{frame}
 
 % 11 -------------------------------------------------------------------------
-\begin{frame}[t]{下一步：内网影子验证}
-  \vspace{0.00cm}
-  \kicker{以增量方式积累真实证据}
-  \vspace{0.20cm}
+\begin{frame}[t]{内网阶段完成，数据不出域}
+  \vspace{-0.02cm}
+  \begin{tikzpicture}
+    \node[rounded corners=3pt,fill=Mint,text=Night,
+      inner xsep=0.23cm,inner ysep=0.10cm,
+      font=\fontsize{10}{13}\selectfont\bfseries] {INTRANET STAGE · COMPLETED};
+  \end{tikzpicture}
+  \vspace{0.14cm}
 
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    \draw[Rule,line width=2.0pt] (1.30,1.95) -- (13.60,1.95);
-    \draw[-{Stealth[length=3mm]},Mint,line width=1.2pt] (3.05,1.95) -- (4.55,1.95);
-    \draw[-{Stealth[length=3mm]},Mint,line width=1.2pt] (6.05,1.95) -- (7.55,1.95);
-    \draw[-{Stealth[length=3mm]},Mint,line width=1.2pt] (9.05,1.95) -- (10.55,1.95);
+  \centering
+  \begin{tikzpicture}[x=0.97cm,y=1cm]
+    \node[rounded corners=4pt,fill=Panel,draw=Rule,text width=2.65cm,
+      minimum height=1.62cm,align=center] (raw) at (1.45,2.13) {
+        {\fontsize{14}{18}\selectfont\bfseries\color{Mint}内网\\原始数据}\par
+        {\fontsize{10}{14}\selectfont\color{Muted}真实记录 · 业务标识\\受控目录 · 只读接入}
+      };
+    \node[rounded corners=4pt,fill=Panel,draw=Rule,text width=3.05cm,
+      minimum height=1.62cm,align=center] (gate) at (5.15,2.13) {
+        {\fontsize{14}{18}\selectfont\bfseries\color{Sky}确定性分析\\与质量门禁}\par
+        {\fontsize{10}{14}\selectfont\color{Muted}契约校验 · 时点回放\\质量门 · 官方账本勾稽}
+      };
+    \node[rounded corners=4pt,fill=PanelTwo,draw=Rule,text width=3.00cm,
+      minimum height=1.62cm,align=center] (proof) at (9.25,2.13) {
+        {\fontsize{14}{18}\selectfont\bfseries\color{Amber}脱敏\\证据摘要}\par
+        {\fontsize{10}{14}\selectfont\color{Muted}验收状态 · 门禁结论\\版本哈希 · 审计摘要}
+      };
+    \node[rounded corners=4pt,fill=Panel,draw=Mint,text width=1.85cm,
+      minimum height=1.62cm,align=center] (deck) at (13.10,2.13) {
+        {\fontsize{13}{17}\selectfont\bfseries\color{Mint}公开\\演示}\par
+        {\fontsize{9}{13}\selectfont\color{Muted}只引用\\获批结论}
+      };
 
-    \foreach \x in {1.30,4.55,7.55,10.55,13.60} {\fill[Night] (\x,1.95) circle (0.12); \draw[Mint,line width=1.1pt] (\x,1.95) circle (0.12);}
-
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (0.90,1.68) {\fontsize{12}{16}\selectfont\bfseries 交接与\\数据决策\par\smallnote{阶段0--2}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (4.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 利率与组合\\盈亏验证\par\smallnote{阶段3}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (7.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 平台安全\\门禁\par\smallnote{阶段4}};
-    \node[anchor=north west,text width=2.20cm,text=Ink,align=left] at (10.15,1.68) {\fontsize{12}{16}\selectfont\bfseries 候选方案\\批准\par\smallnote{阶段5}};
-    \node[anchor=north east,text width=1.55cm,text=Mint,align=right] at (14.05,1.68) {\fontsize{11}{15}\selectfont\bfseries 4--8周\\影子运行\par\smallnote{\mbox{阶段六}}};
+    \draw[-{Stealth[length=3mm]},Mint,line width=1.0pt] (raw.east) -- (gate.west);
+    \draw[-{Stealth[length=3mm]},Sky,line width=1.0pt] (gate.east) -- (proof.west);
+    \draw[-{Stealth[length=3mm]},Amber,line width=1.0pt] (proof.east) -- (deck.west);
+    \draw[Coral,dashed,line width=1.1pt] (11.35,0.98) -- (11.35,3.28);
+    \node[rotate=90,anchor=south,text=Coral,font=\fontsize{9}{12}\selectfont\bfseries]
+      at (11.28,2.13) {数据出域边界};
   \end{tikzpicture}
 
-  \vspace{0.26cm}
-  \begin{beamercolorbox}[wd=\textwidth,sep=0.24cm,rounded=true]{normal text}
+  \vspace{0.08cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}可以公开说明}\par
+      {\fontsize{10}{14}\selectfont\color{Ink}
+        内网阶段已完成；工程链路、职责边界和验收机制保持可审计。}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Coral}不能公开迁移}\par
+      {\fontsize{10}{14}\selectfont\color{Ink}
+        原始行、真实数值、身份标识、绝对路径、凭据及未获批截图。}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.12cm}
+  {\fontsize{8}{11}\selectfont\color{Muted}
+    本页“完成”指内网阶段闭环；不延伸为自动交易承诺，也不替代正式生产授权。}
+\end{frame}
+
+% 12 -------------------------------------------------------------------------
+\begin{frame}[t]{从工程原型走向可治理运营}
+  \vspace{0.00cm}
+  \kicker{项目价值已经形成，下一阶段关注持续价值}
+  \vspace{0.22cm}
+
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \draw[Rule,line width=1.8pt] (1.25,2.75) -- (13.85,2.75);
+    \draw[-{Stealth[length=3mm]},Mint,line width=1.1pt] (3.30,2.75) -- (5.20,2.75);
+    \draw[-{Stealth[length=3mm]},Sky,line width=1.1pt] (8.25,2.75) -- (10.15,2.75);
+
+    \fill[Mint] (1.25,2.75) circle (0.13);
+    \fill[Mint] (6.70,2.75) circle (0.13);
+    \fill[Sky] (12.20,2.75) circle (0.13);
+
+    \node[anchor=north west,text width=3.45cm,align=left] at (0.92,2.48) {
+      {\fontsize{15}{19}\selectfont\bfseries\color{Mint}01 外网工程基线}\par
+      \smallnote{确定性核心 · 受控助手\\Qlib 侧车 · 可复现证据}
+    };
+    \node[anchor=north west,text width=3.55cm,align=left] at (5.92,2.48) {
+      {\fontsize{15}{19}\selectfont\bfseries\color{Mint}02 内网阶段闭环}\par
+      \smallnote{真实数据留域 · 验收完成\\脱敏证据 · 边界清晰}
+    };
+    \node[anchor=north west,text width=3.55cm,align=left] at (10.85,2.48) {
+      {\fontsize{15}{19}\selectfont\bfseries\color{Sky}03 持续运营}\par
+      \smallnote{稳定性监控 · 价值评估\\研究迭代 · 治理复核}
+    };
+  \end{tikzpicture}
+
+  \vspace{0.18cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,rounded=true]{normal text}
     \centering
-    {\fontsize{20}{26}\selectfont\bfseries\color{Ink}
-      让智能辅助进入高信任场景，同时保持计算与审批可控。}
+    {\fontsize{21}{27}\selectfont\bfseries\color{Ink}
+      让智能辅助进入高信任场景，\par
+      同时保持计算、数据与审批可控。}
     \vspace{0.08cm}
 
-    {\fontsize{12}{16}\selectfont\color{Muted}
-      确定性决策 \textbullet\ 受控辅助 \textbullet\ 治理研究 \textbullet\ 显式证据}
+    {\fontsize{11}{15}\selectfont\color{Muted}
+      下一阶段不再证明“能不能跑”，而是持续衡量稳定性、业务价值与治理质量。}
   \end{beamercolorbox}
 \end{frame}
 
