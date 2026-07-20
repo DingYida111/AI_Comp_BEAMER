@@ -32,7 +32,7 @@
 
 \setbeamerfont{title}{size=\fontsize{50}{54},series=\bfseries}
 \setbeamerfont{subtitle}{size=\fontsize{22}{27}}
-\setbeamerfont{frametitle}{size=\fontsize{35}{39},series=\bfseries}
+\setbeamerfont{frametitle}{size=\fontsize{32}{36},series=\bfseries}
 \setbeamerfont{normal text}{size=\fontsize{16}{20}}
 \setbeamerfont{footline}{size=\fontsize{8}{10}}
 
@@ -48,7 +48,7 @@
   \leavevmode%
   \hbox{%
     \begin{beamercolorbox}[wd=.82\paperwidth,ht=0.32cm,dp=0.10cm,leftskip=0.72cm]{footline}%
-      \color{Muted}RatePulse \;|\; 公开展示版 \;|\; 内网阶段完成，敏感数据不出域
+      \color{Muted}RatePulse \;|\; 团队长评审版 \;|\; 本体驱动 · 受控 Agent · 确定性工具
     \end{beamercolorbox}%
     \begin{beamercolorbox}[wd=.18\paperwidth,ht=0.32cm,dp=0.10cm,center]{footline}%
       \color{Mint}\insertframenumber\,/\,\inserttotalframenumber
@@ -65,7 +65,7 @@
 }
 
 \title{RatePulse}
-\subtitle{面向利率流动性、组合关系与盈亏归因的可信智能助手}
+\subtitle{把 RFQ 流、组合协同与 PnL 归因变成可交互决策}
 \author{}
 \date{2026年7月}
 
@@ -88,29 +88,29 @@
   \end{tikzpicture}
 
   \vspace{0.65cm}
-  \kicker{利率交易决策智能}
+  \kicker{本体驱动的利率交易 Agent}
   \vspace{0.32cm}
 
   {\usebeamerfont{title}\color{Ink}RatePulse}\par
   \vspace{0.26cm}
   {\usebeamerfont{subtitle}\color{Muted}
-    面向利率流动性、组合关系与盈亏归因的\par
-    可信智能助手}
+    把 RFQ 流、组合协同与 PnL 归因\par
+    变成可交互决策}
 
   \vfill
   \begin{minipage}{0.76\textwidth}
     {\fontsize{17}{22}\selectfont\color{Ink}
-      确定性计算 · 受控智能辅助 · 可治理研究}
+      本体消歧 · Agent 编排 · 确定性工具 · 全链路审计}
   \end{minipage}
   \vspace{0.30cm}
 
   \begin{tikzpicture}
     \node[rounded corners=3pt,fill=Mint,text=Night,
       inner xsep=0.22cm,inner ysep=0.10cm,
-      font=\fontsize{10}{13}\selectfont\bfseries] (done) {内网阶段已完成};
+      font=\fontsize{10}{13}\selectfont\bfseries] (done) {内网能力基本完成};
     \node[right=0.16cm of done,rounded corners=3pt,fill=PanelTwo,draw=Rule,text=Ink,
       inner xsep=0.22cm,inner ysep=0.10cm,
-      font=\fontsize{10}{13}\selectfont] {公开展示版 · 敏感数据不出域};
+      font=\fontsize{10}{13}\selectfont] {团队长评审版 · 敏感数据不出域};
   \end{tikzpicture}
   \vspace{0.28cm}
 
@@ -118,223 +118,258 @@
 \end{frame}
 
 % 2 --------------------------------------------------------------------------
-\begin{frame}[t]{交易台需要可审计决策}
-  \vspace{0.02cm}
+\begin{frame}[t]{三类信息，仍缺实时交互}
+  \vspace{0.04cm}
+  \kicker{问题不是缺数据，而是缺少实时、可交互的分析入口}
+  \vspace{0.24cm}
+
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.53\textwidth}
-      \kicker{核心问题}
-      \vspace{0.18cm}
+    \begin{column}{0.31\textwidth}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{normal text}
+        {\fontsize{12}{16}\selectfont\bfseries\color{Mint}01  RFQ 信息沉睡}
+        \vspace{0.10cm}
 
-      {\fontsize{21}{27}\selectfont\bfseries\color{Ink}
-        执行、组合风险与盈亏证据\par 分散在不同系统。}
-      \vspace{0.18cm}
+        {\fontsize{16}{21}\selectfont\bfseries\color{Ink}询价流隐含量价与\par 高信息含量行为}
+        \vspace{0.10cm}
 
-      {\fontsize{13}{18}\selectfont\color{Muted}
-        交易员必须快速行动，同时保留单位、业务时点、报价方向、官方账本身份和可复核证据。}
+        {\fontsize{10}{14}\selectfont\color{Muted}数据丰富，却缺少随市场更新的 Flow 视角。}
+      \end{beamercolorbox}
     \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{normal text}
+        {\fontsize{12}{16}\selectfont\bfseries\color{Sky}02  组合协同不可见}
+        \vspace{0.10cm}
 
-    \begin{column}{0.42\textwidth}
-      \vspace{0.02cm}
-      \begin{tikzpicture}[x=0.88cm,y=0.92cm]
-        \draw[Rule,line width=0.8pt] (0,3.28) -- (5.15,3.28);
-        \draw[Rule,line width=0.8pt] (0,2.14) -- (5.15,2.14);
-        \draw[Rule,line width=0.8pt] (0,1.00) -- (5.15,1.00);
-        \node[anchor=west,text=Mint,font=\fontsize{11}{14}\selectfont\bfseries] at (0,3.56) {01  输入分散};
-        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,2.97) {询价、曲线、库存、账本};
-        \node[anchor=west,text=Amber,font=\fontsize{11}{14}\selectfont\bfseries] at (0,2.42) {02  动作高风险};
-        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,1.83) {成交、拆分、等待、内部撮合};
-        \node[anchor=west,text=Sky,font=\fontsize{11}{14}\selectfont\bfseries] at (0,1.28) {03  信任不可妥协};
-        \node[anchor=west,text=Ink,font=\fontsize{12}{16}\selectfont] at (0,0.69) {可解释、可勾稽、可审计};
-      \end{tikzpicture}
+        {\fontsize{16}{21}\selectfont\bfseries\color{Ink}规模扩大后，风险\par 重叠与分散难监控}
+        \vspace{0.10cm}
+
+        {\fontsize{10}{14}\selectfont\color{Muted}收益相关不足以解释共同交易行为与风险暴露。}
+      \end{beamercolorbox}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.20cm,rounded=true]{normal text}
+        {\fontsize{12}{16}\selectfont\bfseries\color{Amber}03  归因停在报告}
+        \vspace{0.10cm}
+
+        {\fontsize{16}{21}\selectfont\bfseries\color{Ink}只能阅读结果，不能\par 追问、换因子、模拟}
+        \vspace{0.10cm}
+
+        {\fontsize{10}{14}\selectfont\color{Muted}传统归因无法支持交易员即时验证自己的解释。}
+      \end{beamercolorbox}
     \end{column}
   \end{columns}
 
-  \vspace{0.08cm}
-  {\fontsize{12}{16}\selectfont\color{Amber}\bfseries
-    大模型可以解释决策，但永远不成为计算引擎。}
+  \vspace{0.09cm}
+  {\fontsize{13}{17}\selectfont\color{Amber}\bfseries
+    懂业务语义的 Agent，让三类信息实时、可交互。}
 \end{frame}
 
 % 3 --------------------------------------------------------------------------
-\begin{frame}[t]{三层职责，三道边界}
+\begin{frame}[t]{Agent 连接问题与工具}
   \vspace{0.02cm}
-  \kicker{计算、解释与研究相互隔离}
-  \vspace{0.20cm}
+  \kicker{它不直接“算答案”，而是理解语义、组织分析、返回证据}
+  \vspace{0.22cm}
 
   \centering
-  \begin{tikzpicture}[x=0.95cm,y=1cm]
-    \draw[-{Stealth[length=3mm]},line width=1.0pt,draw=Mint]
-      (4.15,1.62) -- (5.28,1.62);
-    \draw[-{Stealth[length=3mm]},line width=1.0pt,draw=Sky]
-      (9.42,1.62) -- (10.55,1.62);
-    \draw[-{Stealth[length=3mm]},line width=0.9pt,draw=Amber,dashed]
-      (11.90,0.72) .. controls (8.4,-0.05) and (4.8,-0.05) .. (2.85,0.72);
-
-    \node[rounded corners=4pt,fill=Panel,draw=Rule,line width=0.8pt,
-      minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (2.30,1.62) {
-      {\fontsize{16}{20}\selectfont\bfseries\color{Mint}确定性核心}\par
-      \vspace{0.08cm}
-      {\fontsize{11}{15}\selectfont\color{Ink}特征、状态、策略、\par 组合网络、官方盈亏勾稽}
+  \begin{tikzpicture}[x=0.96cm,y=1cm]
+    \foreach \x/\c in {2.72/Mint,5.72/Sky,8.72/Amber,11.72/Mint} {
+      \draw[-{Stealth[length=2.8mm]},draw=\c,line width=0.9pt] (\x,2.12) -- +(0.72,0);
+    }
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.15cm,
+      minimum height=1.58cm,align=center] at (1.58,2.12) {
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}用户问题}\par
+      {\fontsize{9}{13}\selectfont\color{Muted}自然语言\par 当前页面}
     };
-    \node[rounded corners=4pt,fill=Panel,draw=Rule,line width=0.8pt,
-      minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (7.35,1.62) {
-      {\fontsize{16}{20}\selectfont\bfseries\color{Sky}智能助手}\par
-      \vspace{0.08cm}
-      {\fontsize{11}{15}\selectfont\color{Ink}理解意图、解释指标、\par 导航界面、调用受控工具}
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.15cm,
+      minimum height=1.58cm,align=center] at (4.58,2.12) {
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}本体理解}\par
+      {\fontsize{9}{13}\selectfont\color{Muted}对象 · 单位\par 方向 · 时点}
     };
-    \node[rounded corners=4pt,fill=PanelTwo,draw=Rule,line width=0.8pt,
-      minimum width=3.65cm,minimum height=1.84cm,align=left,text width=3.00cm] at (12.40,1.62) {
-      {\fontsize{16}{20}\selectfont\bfseries\color{Amber}Qlib\par 研究侧车}\par
-      \vspace{0.08cm}
-      {\fontsize{11}{15}\selectfont\color{Ink}滚动验证、实验记录、\par 输出草稿研究产物}
+    \node[fill=PanelTwo,draw=Sky,rounded corners=3pt,text width=2.15cm,
+      minimum height=1.58cm,align=center] at (7.58,2.12) {
+      {\fontsize{12}{16}\selectfont\bfseries\color{Ink}Agent 编排}\par
+      {\fontsize{9}{13}\selectfont\color{Muted}时间窗 · 因子\par 工具选择}
+    };
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.15cm,
+      minimum height=1.58cm,align=center] at (10.58,2.12) {
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}确定性工具}\par
+      {\fontsize{9}{13}\selectfont\color{Muted}RFQ · Book\par PnL · Scenario}
+    };
+    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.15cm,
+      minimum height=1.58cm,align=center] at (13.58,2.12) {
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}界面与证据}\par
+      {\fontsize{9}{13}\selectfont\color{Muted}图表 · 解释\par 质量标记 · Trace}
     };
   \end{tikzpicture}
 
-  \vspace{0.18cm}
+  \vspace{0.24cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}生产路径}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}不依赖 Qlib}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}懂业务}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}同一句话映射到统一的产品、因子、口径和时点。}
     \end{column}
-    \begin{column}{0.32\textwidth}
-      {\fontsize{13}{17}\selectfont\bfseries\color{Sky}模型权限}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}仅影响界面状态与解释}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Sky}会协作}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}驱动界面参数与白名单工具，支持连续追问。}
     \end{column}
-    \begin{column}{0.32\textwidth}
-      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}产物晋级}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}必须经过人工批准}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}守边界}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}大模型不定价、不算 PnL、不下单，失败可回退。}
     \end{column}
   \end{columns}
 \end{frame}
 
 % 4 --------------------------------------------------------------------------
-\begin{frame}[t]{询价信号驱动执行}
+\begin{frame}[t]{创新一：RFQ Flow 实时洞察}
   \vspace{-0.04cm}
-  \centering
-  \includegraphics[height=4.55cm,keepaspectratio]{assets/dashboard-execution.png}
-
-  \vspace{0.10cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}观察}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}价差、离散度、实盘比例、报价时效}
+    \begin{column}{0.64\textwidth}
+      \includegraphics[height=4.42cm,keepaspectratio]{assets/dashboard-execution.png}
     \end{column}
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Sky}评估}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}成本、容量、韧性、毒性、内部匹配}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Amber}行动}\par
-      {\fontsize{11}{15}\selectfont\color{Muted}成交、拆分、等待、持有或内部撮合}
+      \kicker{从询价痕迹到实时市场感知}
+      \vspace{0.12cm}
+
+      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}Flow 量价}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}按期限、品种和方向观察询价量与价格变化}
+      \vspace{0.08cm}
+
+      {\fontsize{13}{17}\selectfont\bfseries\color{Sky}Smart Flow}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}识别脱敏后的高信息含量客户行为与持续性}
+      \vspace{0.08cm}
+
+      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}Agent 追问}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}“过去30分钟，什么 Flow 正在推动5Y成交？”}
     \end{column}
   \end{columns}
+
+  \vspace{0.08cm}
+  {\fontsize{9}{12}\selectfont\color{Muted}
+    公开截图为确定性合成样例；Smart Flow 只呈现脱敏统计关系，不识别个人、不推断主观意图。}
 \end{frame}
 
 % 5 --------------------------------------------------------------------------
-\begin{frame}[t]{组合网络揭示风险重叠}
+\begin{frame}[t]{创新二：组合协同与风险分散}
   \vspace{-0.02cm}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.64\textwidth}
-      \includegraphics[height=3.72cm,keepaspectratio]{assets/dashboard-books.png}
+    \begin{column}{0.57\textwidth}
+      \includegraphics[height=3.66cm,keepaspectratio]{assets/dashboard-books.png}
+      \vspace{0.04cm}
+
+      {\fontsize{9}{12}\selectfont\color{Muted}
+        输出：相关性网络、共同暴露、集中度与分散缺口。}
     \end{column}
 
-    \begin{column}{0.31\textwidth}
-      \kicker{组合关系智能}
-      \vspace{0.14cm}
-
-      {\fontsize{15}{20}\selectfont\bfseries\color{Ink}
-        共同风险在集中度恶化之前被看见。}
+    \begin{column}{0.38\textwidth}
+      \kicker{用户决定“怎么看相关性”}
       \vspace{0.10cm}
 
-      \begin{itemize}\setlength\itemsep{0.08cm}
-        \item {\fontsize{11}{15}\selectfont 收益相关与持仓相似度揭示共同暴露。}
-        \item {\fontsize{11}{15}\selectfont 领先滞后只是研究信号，不能推断意图或因果。}
-      \end{itemize}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}时间维度}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}日内 / 20 / 60 / 120日}
+      \vspace{0.08cm}
+
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}交易行为因子}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}多空比例、期限集中、品种集中}
+      \vspace{0.08cm}
+
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}持仓与风险因子}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}Par Risk、相对价值、多空结构、期限与产品集中}
+      \vspace{0.10cm}
+
+      {\fontsize{11}{15}\selectfont\bfseries\color{Ink}
+        Agent 把选择转成同一口径的组合网络，并解释风险重叠来自哪里。}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.06cm}
+  {\fontsize{8}{11}\selectfont\color{Muted}
+    每次相关性都绑定时间窗、因子版本与 as-of；真实信号必须使用获批的时点数据。}
+\end{frame}
+
+% 6 --------------------------------------------------------------------------
+\begin{frame}[t]{创新三：交互式 PnL 归因}
+  \vspace{-0.02cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \includegraphics[height=3.82cm,keepaspectratio]{assets/dashboard-pnl.png}
+    \end{column}
+
+    \begin{column}{0.37\textwidth}
+      \kicker{报告 → 对话 → 假设检验}
+      \vspace{0.10cm}
+
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}可追问}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}Agent 解释异常、证据与残差来源}
+      \vspace{0.08cm}
+
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}可换因子}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}按期现套利、流动性、Asset Swap 等策略归因}
+      \vspace{0.08cm}
+
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}可模拟}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}设定因子路径，观察情景 PnL 与风险响应}
     \end{column}
   \end{columns}
 
   \vspace{0.04cm}
-  {\fontsize{8}{11}\selectfont\color{Muted}
-    图中为确定性合成样例；真实信号必须使用获批的时点数据和打乱流量对照。}
-\end{frame}
-
-% 6 --------------------------------------------------------------------------
-\begin{frame}[t]{官方账本锚定盈亏归因}
-  \vspace{-0.02cm}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \kicker{可勾稽归因}
-      \vspace{0.16cm}
-
-      {\fontsize{15}{20}\selectfont\bfseries\color{Ink}
-        因子贡献负责解释，残差必须保持可见。}
-      \vspace{0.12cm}
-
-      \begin{beamercolorbox}[wd=\textwidth,sep=0.18cm,rounded=true]{normal text}
-        \centering
-        {\fontsize{12}{17}\selectfont\color{Mint}
-          官方盈亏 = $\sum$ 因子贡献 + 残差}
-      \end{beamercolorbox}
-      \vspace{0.10cm}
-
-      {\fontsize{11}{15}\selectfont\color{Muted}
-        时点化风险敞口和版本化因子变化，每日与官方账本勾稽。}
-    \end{column}
-
-    \begin{column}{0.63\textwidth}
-      \includegraphics[height=3.72cm,keepaspectratio]{assets/dashboard-pnl.png}
-    \end{column}
-  \end{columns}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.10cm,rounded=true]{normal text}
+    \centering
+    {\fontsize{11}{15}\selectfont\color{Mint}
+      官方盈亏 = $\sum$ 因子贡献 + 残差}
+    \quad
+    {\fontsize{10}{14}\selectfont\color{Muted}官方账本始终是锚点，模拟结果不会覆盖真实归因。}
+  \end{beamercolorbox}
 \end{frame}
 
 % 7 --------------------------------------------------------------------------
-\begin{frame}[t]{智能助手受控而非全能}
-  \vspace{0.00cm}
-  \kicker{从自然语言到受控界面动作}
-  \vspace{0.20cm}
+\begin{frame}[t]{一个 Agent，三类工作流}
+  \vspace{0.02cm}
+  \kicker{连续追问不再重新拼数据，界面参数与分析上下文保持一致}
+  \vspace{0.22cm}
 
-  \centering
-  \begin{tikzpicture}[x=0.95cm,y=1cm]
-    \draw[-{Stealth[length=2.8mm]},draw=Mint,line width=0.9pt] (3.15,2.25) -- (4.15,2.25);
-    \draw[-{Stealth[length=2.8mm]},draw=Sky,line width=0.9pt] (7.05,2.25) -- (8.05,2.25);
-    \draw[-{Stealth[length=2.8mm]},draw=Amber,line width=0.9pt] (10.95,2.25) -- (11.95,2.25);
-
-    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (1.85,2.25) {
-      {\fontsize{13}{17}\selectfont\bfseries\color{Mint}用户问题}\par
-      {\fontsize{10}{14}\selectfont\color{Muted}当前页面与参数}
-    };
-    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (5.75,2.25) {
-      {\fontsize{12}{15}\selectfont\bfseries\color{Sky}意图与\\上下文}\par
-      {\fontsize{10}{14}\selectfont\color{Muted}短记忆与范围约束}
-    };
-    \node[fill=Panel,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (9.65,2.25) {
-      {\fontsize{13}{17}\selectfont\bfseries\color{Amber}白名单工具}\par
-      {\fontsize{10}{14}\selectfont\color{Muted}服务端再次校验}
-    };
-    \node[fill=PanelTwo,draw=Rule,rounded corners=3pt,text width=2.60cm,minimum height=1.42cm,align=center] at (13.55,2.25) {
-      {\fontsize{13}{17}\selectfont\bfseries\color{Ink}解释与动作}\par
-      {\fontsize{10}{14}\selectfont\color{Muted}导航、参数、刷新分析}
-    };
-  \end{tikzpicture}
-
-  \vspace{0.18cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}可以做}\par
-      {\fontsize{11}{15}\selectfont\color{Ink}解释指标、导航工作区、设置合法参数、调用只读分析。}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.19cm,rounded=true]{normal text}
+        {\fontsize{13}{17}\selectfont\bfseries\color{Mint}看懂 Flow}
+        \vspace{0.08cm}
+
+        {\fontsize{11}{15}\selectfont\color{Ink}“过去30分钟，5Y询价量价发生了什么？”}
+        \vspace{0.12cm}
+
+        {\fontsize{9}{13}\selectfont\color{Muted}本体识别产品与时点\par → RFQ Flow 工具\par → 更新图表并解释 Smart Flow}
+      \end{beamercolorbox}
     \end{column}
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Coral}绝不做}\par
-      {\fontsize{11}{15}\selectfont\color{Ink}不定价、不算盈亏、不下单、不改账、不执行命令或自由联网。}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.19cm,rounded=true]{normal text}
+        {\fontsize{13}{17}\selectfont\bfseries\color{Sky}看懂协同}
+        \vspace{0.08cm}
+
+        {\fontsize{11}{15}\selectfont\color{Ink}“用60日与Par Risk看哪些Book在重复冒险？”}
+        \vspace{0.12cm}
+
+        {\fontsize{9}{13}\selectfont\color{Muted}确认因子版本与窗口\par → 组合网络工具\par → 高亮共同暴露与分散缺口}
+      \end{beamercolorbox}
     \end{column}
     \begin{column}{0.31\textwidth}
-      {\fontsize{14}{18}\selectfont\bfseries\color{Amber}故障回退}\par
-      {\fontsize{11}{15}\selectfont\color{Ink}模型不可用时切换本地规则向导；审计只记录脱敏元数据。}
+      \begin{beamercolorbox}[wd=\textwidth,sep=0.19cm,rounded=true]{normal text}
+        {\fontsize{13}{17}\selectfont\bfseries\color{Amber}看懂 PnL}
+        \vspace{0.08cm}
+
+        {\fontsize{11}{15}\selectfont\color{Ink}“如果流动性因子再恶化1个标准差，PnL路径如何？”}
+        \vspace{0.12cm}
+
+        {\fontsize{9}{13}\selectfont\color{Muted}选择归因与情景因子\par → 模拟工具\par → 勾稽官方账本并保留残差}
+      \end{beamercolorbox}
     \end{column}
   \end{columns}
+
+  \vspace{0.18cm}
+  {\fontsize{11}{15}\selectfont\color{Muted}
+    每次结果都带回 analysis run id、as-of、质量标记和证据引用，便于复核与继续追问。}
 \end{frame}
 
 % 8 --------------------------------------------------------------------------
-\begin{frame}[t]{本体层统一业务语义}
+\begin{frame}[t]{本体是 Agent 的业务操作系统}
   \vspace{0.00cm}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.38\textwidth}
@@ -351,75 +386,91 @@
       {\fontsize{13}{17}\selectfont\color{Muted}个能力问题}\par
       \vspace{0.12cm}
 
-      {\fontsize{11}{15}\selectfont\color{Ink}
-        覆盖交易标的、曲线、口径、风险指标、数据集、方法、组合与官方盈亏。}
+      {\fontsize{10}{14}\selectfont\color{Ink}
+        覆盖交易标的、曲线、RFQ、风险因子、组合、方法、官方盈亏与证据。}
     \end{column}
 
     \begin{column}{0.57\textwidth}
-      \kicker{回答前先解决四类歧义}
+      \kicker{本体直接参与 Agent 决策}
       \vspace{0.10cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}同名异义}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}价差的口径}\par
-      \vspace{0.06cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}单位方向}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}基点价值、付收方向与业务时点}\par
-      \vspace{0.06cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}对象关系}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}指标依赖哪些数据、方法与证据}\par
-      \vspace{0.06cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Coral}证据权威}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}官方记录优先，研究草稿不得冒充生产}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}先消歧}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}“5Y”“流动性”“相关性”对应哪个对象与口径}\par
+      \vspace{0.08cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}再路由}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}根据对象关系选择 RFQ、Book、PnL 或情景工具}\par
+      \vspace{0.08cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}后追溯}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}指标依赖的数据、方法、因子版本和证据可回查}\par
+      \vspace{0.08cm}
+      {\fontsize{12}{16}\selectfont\bfseries\color{Coral}守权威}
+      \quad{\fontsize{10}{14}\selectfont\color{Muted}官方记录优先，研究草稿不得冒充生产}
     \end{column}
   \end{columns}
 
   \vspace{0.08cm}
   \begin{beamercolorbox}[wd=\textwidth,sep=0.10cm,rounded=true]{normal text}
     {\fontsize{11}{15}\selectfont\color{Ink}
-      “当前五年期利率互换流动性如何？”\quad
-      \color{Muted}本体负责识别品种、指标和时点；实时数值仍由确定性工具计算。}
+      创新点：\color{Mint}同一套业务语义贯穿提问、界面、计算契约与审计证据，\color{Muted}而不是只做关键词检索。}
   \end{beamercolorbox}
 \end{frame}
 
 % 9 --------------------------------------------------------------------------
-\begin{frame}[t]{Qlib只负责研究增强}
-  \vspace{-0.02cm}
+\begin{frame}[t]{不是给系统加一个聊天框}
+  \vspace{0.00cm}
+  \kicker{RatePulse 的创新在“可信闭环”，不在模型生成更多文字}
+  \vspace{0.22cm}
+
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.61\textwidth}
-      \includegraphics[height=4.48cm,keepaspectratio]{assets/qlib-workbench.png}
-    \end{column}
-
-    \begin{column}{0.34\textwidth}
-      {\fontsize{10}{13}\selectfont\bfseries\color{Mint}隔离的研究侧车}
-      \vspace{0.08cm}
-
-      {\fontsize{24}{28}\selectfont\bfseries\color{Mint}约28\%}\par
-      {\fontsize{10}{14}\selectfont\color{Muted}相对规则基线降低均方根误差}
+    \begin{column}{0.43\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Muted}通用问答助手}
       \vspace{0.12cm}
 
-      {\fontsize{12}{16}\selectfont\bfseries\color{Mint}956 行}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}通过时点校验}\par
-      \vspace{0.05cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Sky}3 折}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}滚动验证并清除泄漏}\par
-      \vspace{0.05cm}
-      {\fontsize{12}{16}\selectfont\bfseries\color{Amber}草稿}\quad
-      {\fontsize{10}{14}\selectfont\color{Muted}晋级前必须人工评审}\par
-      \vspace{0.10cm}
+      {\fontsize{11}{15}\selectfont\color{Ink}关键词理解，容易混淆口径}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\color{Ink}生成答案，数值来源不透明}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\color{Ink}回答停在文字，无法驱动分析}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\color{Ink}错误后难定位、难回退}
+    \end{column}
 
-      {\fontsize{9}{13}\selectfont\color{Ink}
-        核心系统只读取通过校验的结构化产物，绝不反序列化研究模型文件。}
+    \begin{column}{0.08\textwidth}
+      \vspace{1.14cm}
+      \centering
+      {\fontsize{24}{28}\selectfont\bfseries\color{Mint}$\rightarrow$}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}RatePulse Agent}
+      \vspace{0.12cm}
+
+      {\fontsize{11}{15}\selectfont\bfseries\color{Mint}本体消歧}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}对象、单位、方向、时点统一}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\bfseries\color{Sky}工具计算}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}所有数值来自确定性函数}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\bfseries\color{Amber}界面协作}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}设置参数、刷新图表、连续追问}\par
+      \vspace{0.09cm}
+      {\fontsize{11}{15}\selectfont\bfseries\color{Coral}可审计回退}\quad
+      {\fontsize{10}{14}\selectfont\color{Muted}Trace、质量标记、白名单与本地规则}
     \end{column}
   \end{columns}
+
+  \vspace{0.22cm}
+  {\fontsize{11}{15}\selectfont\color{Muted}
+    Qlib 仅作为隔离研究侧车；研究产物必须通过时点校验、结构化门禁与人工审批。}
 \end{frame}
 
 % 10 -------------------------------------------------------------------------
-\begin{frame}[t]{公开复现与内网验收分层}
+\begin{frame}[t]{工程证据：Agent 可控、可复现}
   \vspace{0.02cm}
-  \kicker{公开仓库提交 6f09802 的固定工程证据}
+  \kicker{公开仓库提交 16ed6fc 的固定工程证据}
   \vspace{0.22cm}
 
   \noindent
-  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Mint}217}\par{\fontsize{10}{14}\selectfont\color{Muted}核心测试}\end{minipage}\hfill
+  \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Mint}231}\par{\fontsize{10}{14}\selectfont\color{Muted}核心测试}\end{minipage}\hfill
   \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Sky}36}\par{\fontsize{10}{14}\selectfont\color{Muted}研究测试}\end{minipage}\hfill
   \begin{minipage}[t]{0.17\textwidth}{\fontsize{23}{27}\selectfont\bfseries\color{Amber}10/10}\par{\fontsize{10}{14}\selectfont\color{Muted}标准任务}\end{minipage}\hfill
   \begin{minipage}[t]{0.17\textwidth}{\fontsize{25}{29}\selectfont\bfseries\color{Mint}41}\par{\fontsize{10}{14}\selectfont\color{Muted}对象卡}\end{minipage}\hfill
@@ -430,32 +481,32 @@
   \vspace{0.24cm}
 
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.48\textwidth}
-      {\fontsize{16}{21}\selectfont\bfseries\color{Mint}公开可复现}\par
-      \vspace{0.12cm}
-      {\fontsize{12}{17}\selectfont\color{Ink}
-        确定性样例、测试门禁、本体校验、离线工作台与可移植研究产物。}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Mint}可测试}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}Agent 工具、分析契约、本体与故障回退均有门禁。}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      {\fontsize{16}{21}\selectfont\bfseries\color{Amber}不进入公开仓库}\par
-      \vspace{0.12cm}
-      {\fontsize{12}{17}\selectfont\color{Ink}
-        原始记录、真实业务数值、Book / dealer 标识、内网路径与任何凭据。}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Sky}可追踪}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}输入摘要、函数调用、输出状态共享同一 Trace ID。}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{14}{18}\selectfont\bfseries\color{Amber}可回退}\par
+      {\fontsize{10}{14}\selectfont\color{Muted}模型不可用时回到本地规则，核心计算不受影响。}
     \end{column}
   \end{columns}
 
   \vspace{0.18cm}
-  {\fontsize{10}{14}\selectfont\color{Muted}
-    公开证据证明工程路径可复现；内网证据证明业务闭环成立。两者通过同一数据契约和质量门连接。}
+  {\fontsize{9}{12}\selectfont\color{Muted}
+    公开仓库只含合成样例与脱敏证据；真实业务数值、身份标识、内网路径和凭据不出域。}
 \end{frame}
 
 % 11 -------------------------------------------------------------------------
-\begin{frame}[t]{内网阶段完成，数据不出域}
+\begin{frame}[t]{内网能力落地，数据不出域}
   \vspace{-0.02cm}
   \begin{tikzpicture}
     \node[rounded corners=3pt,fill=Mint,text=Night,
       inner xsep=0.23cm,inner ysep=0.10cm,
-      font=\fontsize{10}{13}\selectfont\bfseries] {INTRANET STAGE · COMPLETED};
+      font=\fontsize{10}{13}\selectfont\bfseries] {INTRANET CAPABILITY · LANDED};
   \end{tikzpicture}
   \vspace{0.14cm}
 
@@ -473,8 +524,8 @@
       };
     \node[rounded corners=4pt,fill=PanelTwo,draw=Rule,text width=3.00cm,
       minimum height=1.62cm,align=center] (proof) at (9.25,2.13) {
-        {\fontsize{14}{18}\selectfont\bfseries\color{Amber}脱敏\\证据摘要}\par
-        {\fontsize{10}{14}\selectfont\color{Muted}验收状态 · 门禁结论\\版本哈希 · 审计摘要}
+        {\fontsize{14}{18}\selectfont\bfseries\color{Amber}受控 Agent\\与证据摘要}\par
+        {\fontsize{10}{14}\selectfont\color{Muted}只读工具 · 脱敏上下文\\版本哈希 · 审计摘要}
       };
     \node[rounded corners=4pt,fill=Panel,draw=Mint,text width=1.85cm,
       minimum height=1.62cm,align=center] (deck) at (13.10,2.13) {
@@ -495,7 +546,7 @@
     \begin{column}{0.48\textwidth}
       {\fontsize{13}{17}\selectfont\bfseries\color{Mint}可以公开说明}\par
       {\fontsize{10}{14}\selectfont\color{Ink}
-        内网阶段已完成；工程链路、职责边界和验收机制保持可审计。}
+        内网能力基本完成；工程链路、职责边界和验收机制保持可审计。}
     \end{column}
     \begin{column}{0.48\textwidth}
       {\fontsize{13}{17}\selectfont\bfseries\color{Coral}不能公开迁移}\par
@@ -506,48 +557,44 @@
 
   \vspace{0.12cm}
   {\fontsize{8}{11}\selectfont\color{Muted}
-    本页“完成”指内网阶段闭环；不延伸为自动交易承诺，也不替代正式生产授权。}
+    本页“基本完成”指能力开发和接入工具已落地；不延伸为自动交易承诺，也不替代正式生产授权。}
 \end{frame}
 
 % 12 -------------------------------------------------------------------------
-\begin{frame}[t]{从工程原型走向可治理运营}
-  \vspace{0.00cm}
-  \kicker{项目价值已经形成，下一阶段关注持续价值}
-  \vspace{0.22cm}
+\begin{frame}[t]{RatePulse 的三层创新}
+  \vspace{0.02cm}
+  \kicker{不是让 AI 替代交易员，而是让高价值信息更早被看见和验证}
+  \vspace{0.24cm}
 
-  \begin{tikzpicture}[x=1cm,y=1cm]
-    \draw[Rule,line width=1.8pt] (1.25,2.75) -- (13.85,2.75);
-    \draw[-{Stealth[length=3mm]},Mint,line width=1.1pt] (3.30,2.75) -- (5.20,2.75);
-    \draw[-{Stealth[length=3mm]},Sky,line width=1.1pt] (8.25,2.75) -- (10.15,2.75);
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      {\fontsize{22}{26}\selectfont\bfseries\color{Mint}01}\par
+      {\fontsize{15}{19}\selectfont\bfseries\color{Ink}业务创新}\par
+      \vspace{0.08cm}
+      {\fontsize{10}{14}\selectfont\color{Muted}
+        激活 RFQ Flow、组合协同和 PnL 归因三类沉睡信息。}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{22}{26}\selectfont\bfseries\color{Sky}02}\par
+      {\fontsize{15}{19}\selectfont\bfseries\color{Ink}Agent 创新}\par
+      \vspace{0.08cm}
+      {\fontsize{10}{14}\selectfont\color{Muted}
+        本体理解、工具编排、界面协作和连续追问形成统一入口。}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      {\fontsize{22}{26}\selectfont\bfseries\color{Amber}03}\par
+      {\fontsize{15}{19}\selectfont\bfseries\color{Ink}可信创新}\par
+      \vspace{0.08cm}
+      {\fontsize{10}{14}\selectfont\color{Muted}
+        确定性计算、官方账本、数据留域、Trace 与人工治理共同托底。}
+    \end{column}
+  \end{columns}
 
-    \fill[Mint] (1.25,2.75) circle (0.13);
-    \fill[Mint] (6.70,2.75) circle (0.13);
-    \fill[Sky] (12.20,2.75) circle (0.13);
-
-    \node[anchor=north west,text width=3.45cm,align=left] at (0.92,2.48) {
-      {\fontsize{15}{19}\selectfont\bfseries\color{Mint}01 外网工程基线}\par
-      \smallnote{确定性核心 · 受控助手\\Qlib 侧车 · 可复现证据}
-    };
-    \node[anchor=north west,text width=3.55cm,align=left] at (5.92,2.48) {
-      {\fontsize{15}{19}\selectfont\bfseries\color{Mint}02 内网阶段闭环}\par
-      \smallnote{真实数据留域 · 验收完成\\脱敏证据 · 边界清晰}
-    };
-    \node[anchor=north west,text width=3.55cm,align=left] at (10.85,2.48) {
-      {\fontsize{15}{19}\selectfont\bfseries\color{Sky}03 持续运营}\par
-      \smallnote{稳定性监控 · 价值评估\\研究迭代 · 治理复核}
-    };
-  \end{tikzpicture}
-
-  \vspace{0.18cm}
+  \vspace{0.34cm}
   \begin{beamercolorbox}[wd=\textwidth,sep=0.22cm,rounded=true]{normal text}
     \centering
     {\fontsize{21}{27}\selectfont\bfseries\color{Ink}
-      让智能辅助进入高信任场景，\par
-      同时保持计算、数据与审批可控。}
-    \vspace{0.08cm}
-
-    {\fontsize{11}{15}\selectfont\color{Muted}
-      下一阶段不再证明“能不能跑”，而是持续衡量稳定性、业务价值与治理质量。}
+      让交易员更早看到，\par 更快验证，更安全行动。}
   \end{beamercolorbox}
 \end{frame}
 
